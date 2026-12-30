@@ -1,0 +1,151 @@
+account_id,account_name,account_type,state,rep_id,bed_count,annual_implant_procedures,gpo
+A001,Pinecrest Regional Hospital,Hospital,MA,R01,120,196,ClearPath Alliance
+A002,Maple University Hospital,Hospital,NY,R02,610,1359,ClearPath Alliance
+A003,Maple Medical Center,Hospital,PA,R03,230,370,Meridian Buying Group
+A004,Eastgate University Hospital,Hospital,GA,R04,210,413,Meridian Buying Group
+A005,Alder Community Hospital,Hospital,FL,R05,180,336,None
+A006,Eastgate General Hospital,Hospital,TN,R06,620,1388,Meridian Buying Group
+A007,Larkspur Regional Hospital,Hospital,WI,R07,230,484,None
+A008,Ridgeway Medical Center,Hospital,IN,R08,460,763,ClearPath Alliance
+A009,Oakridge Medical Center,Hospital,MN,R09,220,531,ClearPath Alliance
+A010,Oakridge University Hospital,Hospital,OK,R10,310,683,ClearPath Alliance
+A011,Northfield Community Hospital,Hospital,TX,R11,630,1285,Unity Purchasing
+A012,Birch General Hospital,Hospital,AZ,R12,560,1437,Unity Purchasing
+A013,Alder Medical Center,Hospital,CA,R13,370,837,Unity Purchasing
+A014,Valewood University Hospital,Hospital,NV,R14,570,1450,ClearPath Alliance
+A015,Westbrook Medical Center,Hospital,OR,R15,180,322,ClearPath Alliance
+A016,Westbrook Regional Hospital,Hospital,ME,R01,200,496,ClearPath Alliance
+A017,Juniper University Hospital,Hospital,CT,R02,330,607,None
+A018,Larkspur Community Hospital,Hospital,PA,R03,400,768,Unity Purchasing
+A019,Stonebrook Community Hospital,Hospital,SC,R04,300,489,None
+A020,Copper Regional Hospital,Hospital,FL,R05,460,932,ClearPath Alliance
+A021,Lakemont University Hospital,Hospital,NC,R06,480,1051,Meridian Buying Group
+A022,Valewood Medical Center,Hospital,WI,R07,600,1419,None
+A023,Windmere Regional Hospital,Hospital,IN,R08,330,529,Meridian Buying Group
+A024,Silverleaf University Hospital,Hospital,MN,R09,460,928,Meridian Buying Group
+A025,Valewood Community Hospital,Hospital,OK,R10,370,781,Meridian Buying Group
+A026,Fairhaven Medical Center,Hospital,TX,R11,200,392,Unity Purchasing
+A027,Kestrel Medical Center,Hospital,NM,R12,270,586,Unity Purchasing
+A028,Copper Medical Center,Hospital,CA,R13,150,306,None
+A029,Willow Regional Hospital,Hospital,NV,R14,380,806,Meridian Buying Group
+A030,Westbrook General Hospital,Hospital,OR,R15,420,851,ClearPath Alliance
+A031,Birch Medical Center,Hospital,NH,R01,340,720,Unity Purchasing
+A032,Willow Community Hospital,Hospital,NY,R02,550,1252,ClearPath Alliance
+A033,Windmere Medical Center,Hospital,NJ,R03,280,559,Unity Purchasing
+A034,Eastgate Medical Center,Hospital,SC,R04,610,1488,ClearPath Alliance
+A035,Copper University Hospital,Hospital,FL,R05,360,790,Meridian Buying Group
+A036,Juniper Medical Center,Hospital,TN,R06,170,351,ClearPath Alliance
+A037,Kestrel Community Hospital,Hospital,IL,R07,150,249,ClearPath Alliance
+A038,Ridgeway University Hospital,Hospital,IN,R08,600,1027,None
+A039,Valewood General Hospital,Hospital,MI,R09,550,905,Unity Purchasing
+A040,Lakemont Regional Hospital,Hospital,TX,R10,240,443,Unity Purchasing
+A041,Windmere General Hospital,Hospital,TX,R11,230,503,Unity Purchasing
+A042,Copper Community Hospital,Hospital,AZ,R12,140,267,None
+A043,Quarry University Hospital,Hospital,CA,R13,340,751,Unity Purchasing
+A044,Quarry Community Hospital,Hospital,CA,R14,420,688,None
+A045,Summit University Hospital,Hospital,OR,R15,570,940,Unity Purchasing
+A046,Hawthorn Regional Hospital,Hospital,MA,R01,160,356,Unity Purchasing
+A047,Summit Community Hospital,Hospital,NY,R02,580,1390,Meridian Buying Group
+A048,Pinecrest Medical Center,Hospital,PA,R03,440,746,ClearPath Alliance
+A049,Thornhill Community Hospital,Hospital,GA,R04,540,1040,None
+A050,Silverleaf General Hospital,Hospital,FL,R05,600,1056,Unity Purchasing
+A051,Quarry Medical Center,Hospital,TN,R06,190,483,ClearPath Alliance
+A052,Crestview Medical Center,Hospital,IL,R07,590,1331,Unity Purchasing
+A053,Thornhill Regional Hospital,Hospital,IN,R08,200,486,ClearPath Alliance
+A054,Harborline Medical Center,Hospital,IA,R09,470,853,Unity Purchasing
+A055,Thornhill General Hospital,Hospital,TX,R10,430,1011,ClearPath Alliance
+A056,Crestview Regional Hospital,Hospital,LA,R11,210,363,Unity Purchasing
+A057,Silverleaf Medical Center,Hospital,AZ,R12,570,1386,ClearPath Alliance
+A058,Alder General Hospital,Hospital,CA,R13,200,395,Meridian Buying Group
+A059,Cedar Community Hospital,Hospital,NV,R14,500,1188,Meridian Buying Group
+A060,Thornhill Medical Center,Hospital,WA,R15,300,499,Meridian Buying Group
+A061,Granite Community Hospital,Hospital,NH,R01,400,939,Unity Purchasing
+A062,Westbrook University Hospital,Hospital,NY,R02,200,479,Meridian Buying Group
+A063,Quarry General Hospital,Hospital,NJ,R03,650,1650,Meridian Buying Group
+A064,Stonebrook General Hospital,Hospital,GA,R04,520,1207,ClearPath Alliance
+A065,Lakemont Medical Center,Hospital,FL,R05,330,539,Meridian Buying Group
+A066,Lakemont General Hospital,Hospital,NC,R06,150,322,Meridian Buying Group
+A067,Stonebrook Medical Center,Hospital,WI,R07,110,277,ClearPath Alliance
+A068,Summit Regional Hospital,Hospital,IN,R08,110,285,Unity Purchasing
+A069,Hawthorn Community Hospital,Hospital,MI,R09,610,1537,Unity Purchasing
+A070,Maple General Hospital,Hospital,TX,R10,630,1480,Unity Purchasing
+A071,Granite General Hospital,Hospital,TX,R11,180,344,Unity Purchasing
+A072,Lakemont Community Hospital,Hospital,AZ,R12,230,381,None
+A073,Harborline University Hospital,Hospital,CA,R13,240,443,ClearPath Alliance
+A074,Westbrook Community Hospital,Hospital,CA,R14,220,379,ClearPath Alliance
+A075,Alder University Hospital,Hospital,OR,R15,160,284,ClearPath Alliance
+A076,Eastgate Regional Hospital,Hospital,MA,R01,470,876,Unity Purchasing
+A077,Maple Community Hospital,Hospital,CT,R02,450,961,Meridian Buying Group
+A078,Kestrel Regional Hospital,Hospital,PA,R03,580,1032,Unity Purchasing
+A079,Copper General Hospital,Hospital,GA,R04,640,1626,None
+A080,Fairhaven University Hospital,Hospital,FL,R05,210,442,ClearPath Alliance
+A081,Northfield University Hospital,Hospital,NC,R06,540,1034,ClearPath Alliance
+A082,Thornhill University Hospital,Hospital,WI,R07,150,364,Meridian Buying Group
+A083,Ridgeway Community Hospital,Hospital,IN,R08,640,1217,Unity Purchasing
+A084,Stonebrook Regional Hospital,Hospital,MI,R09,320,702,Unity Purchasing
+A085,Oakridge Regional Hospital,Hospital,OK,R10,260,439,None
+A086,Juniper General Hospital,Hospital,LA,R11,340,639,Meridian Buying Group
+A087,Fairhaven General Hospital,Hospital,AZ,R12,220,504,Meridian Buying Group
+A088,Silverleaf Community Hospital,Hospital,CA,R13,540,1381,ClearPath Alliance
+A089,Cedar University Hospital,Hospital,CA,R14,410,884,Unity Purchasing
+A090,Willow University Hospital,Hospital,WA,R15,350,780,Unity Purchasing
+A091,Northfield Orthopedic Hospital,Orthopedic Specialty Hospital,MA,R01,70,1174,Unity Purchasing
+A092,Fairhaven Orthopedic Hospital,Orthopedic Specialty Hospital,CT,R02,40,1402,ClearPath Alliance
+A093,Eastgate Orthopedic Hospital,Orthopedic Specialty Hospital,NJ,R03,80,1300,ClearPath Alliance
+A094,Ridgeway Orthopedic Hospital,Orthopedic Specialty Hospital,GA,R04,50,1345,ClearPath Alliance
+A095,Larkspur Orthopedic Hospital,Orthopedic Specialty Hospital,FL,R05,30,1355,Meridian Buying Group
+A096,Quarry Orthopedic Hospital,Orthopedic Specialty Hospital,NC,R06,60,1033,ClearPath Alliance
+A097,Harborline Orthopedic Hospital,Orthopedic Specialty Hospital,WI,R07,50,833,ClearPath Alliance
+A098,Kestrel Orthopedic Hospital,Orthopedic Specialty Hospital,IN,R08,50,757,ClearPath Alliance
+A099,Birch Orthopedic Hospital,Orthopedic Specialty Hospital,MI,R09,50,826,ClearPath Alliance
+A100,Juniper Orthopedic Hospital,Orthopedic Specialty Hospital,OK,R10,80,771,ClearPath Alliance
+A101,Stonebrook Orthopedic Hospital,Orthopedic Specialty Hospital,TX,R11,70,1417,ClearPath Alliance
+A102,Valewood Orthopedic Hospital,Orthopedic Specialty Hospital,NM,R12,80,928,ClearPath Alliance
+A103,Thornhill Orthopedic Hospital,Orthopedic Specialty Hospital,CA,R13,60,1305,ClearPath Alliance
+A104,Copper Orthopedic Hospital,Orthopedic Specialty Hospital,CA,R14,40,974,Unity Purchasing
+A105,Lakemont Orthopedic Hospital,Orthopedic Specialty Hospital,OR,R15,60,1499,ClearPath Alliance
+A106,Hawthorn Outpatient Surgery,ASC,MA,R01,0,287,None
+A107,Oakridge Surgery Center,ASC,CT,R02,0,478,Unity Purchasing
+A108,Juniper Surgery Center,ASC,PA,R03,0,477,Meridian Buying Group
+A109,Larkspur Surgery Center,ASC,GA,R04,0,177,Unity Purchasing
+A110,Valewood Outpatient Surgery,ASC,FL,R05,0,332,Unity Purchasing
+A111,Windmere Surgery Center,ASC,TN,R06,0,252,Meridian Buying Group
+A112,Crestview Surgery Center,ASC,WI,R07,0,449,ClearPath Alliance
+A113,Thornhill Surgery Center,ASC,IN,R08,0,394,Unity Purchasing
+A114,Maple Surgery Center,ASC,MI,R09,0,341,Meridian Buying Group
+A115,Eastgate Outpatient Surgery,ASC,OK,R10,0,370,ClearPath Alliance
+A116,Fairhaven Surgery Center,ASC,LA,R11,0,203,Unity Purchasing
+A117,Juniper Outpatient Surgery,ASC,AZ,R12,0,291,ClearPath Alliance
+A118,Valewood Surgery Center,ASC,CA,R13,0,257,ClearPath Alliance
+A119,Larkspur Outpatient Surgery,ASC,CA,R14,0,383,None
+A120,Eastgate Surgery Center,ASC,OR,R15,0,256,Unity Purchasing
+A121,Harborline Surgery Center,ASC,NH,R01,0,174,Meridian Buying Group
+A122,Kestrel Surgery Center,ASC,CT,R02,0,412,Unity Purchasing
+A123,Harborline Outpatient Surgery,ASC,PA,R03,0,434,None
+A124,Quarry Outpatient Surgery,ASC,SC,R04,0,379,Meridian Buying Group
+A125,Stonebrook Surgery Center,ASC,FL,R05,0,277,Unity Purchasing
+A126,Westbrook Surgery Center,ASC,NC,R06,0,177,Unity Purchasing
+A127,Fairhaven Outpatient Surgery,ASC,IL,R07,0,333,Unity Purchasing
+A128,Willow Surgery Center,ASC,IN,R08,0,470,Unity Purchasing
+A129,Alder Surgery Center,ASC,MN,R09,0,298,ClearPath Alliance
+A130,Copper Surgery Center,ASC,TX,R10,0,210,Unity Purchasing
+A131,Stonebrook Outpatient Surgery,ASC,TX,R11,0,338,ClearPath Alliance
+A132,Quarry Surgery Center,ASC,NM,R12,0,375,None
+A133,Oakridge Outpatient Surgery,ASC,CA,R13,0,272,Meridian Buying Group
+A134,Birch Outpatient Surgery,ASC,CA,R14,0,372,Unity Purchasing
+A135,Alder Outpatient Surgery,ASC,OR,R15,0,457,None
+A136,Pinecrest Outpatient Surgery,ASC,ME,R01,0,396,ClearPath Alliance
+A137,Willow Outpatient Surgery,ASC,CT,R02,0,374,ClearPath Alliance
+A138,Hawthorn Surgery Center,ASC,PA,R03,0,156,Meridian Buying Group
+A139,Silverleaf Outpatient Surgery,ASC,SC,R04,0,305,Meridian Buying Group
+A140,Cedar Surgery Center,ASC,FL,R05,0,198,Unity Purchasing
+A141,Granite Surgery Center,ASC,NC,R06,0,510,None
+A142,Kestrel Outpatient Surgery,ASC,WI,R07,0,417,None
+A143,Cedar Outpatient Surgery,ASC,OH,R08,0,499,Unity Purchasing
+A144,Summit Surgery Center,ASC,MN,R09,0,234,None
+A145,Westbrook Outpatient Surgery,ASC,TX,R10,0,279,ClearPath Alliance
+A146,Crestview Outpatient Surgery,ASC,TX,R11,0,336,Unity Purchasing
+A147,Summit Outpatient Surgery,ASC,AZ,R12,0,486,ClearPath Alliance
+A148,Ridgeway Outpatient Surgery,ASC,CA,R13,0,491,Meridian Buying Group
+A149,Pinecrest Surgery Center,ASC,CA,R14,0,423,Meridian Buying Group
+A150,Ridgeway Surgery Center,ASC,WA,R15,0,293,None

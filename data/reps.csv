@@ -1,0 +1,16 @@
+rep_id,rep_name,territory,region,hire_date
+R01,Avery Colton,Boston,Northeast,2023-08-19
+R02,Jordan Pell,New York,Northeast,2023-07-21
+R03,Morgan Vance,Philadelphia,Northeast,2022-03-02
+R04,Riley Stroud,Atlanta,Southeast,2017-04-24
+R05,Casey Lindqvist,Florida,Southeast,2023-01-14
+R06,Taylor Okafor,Carolinas-Tennessee,Southeast,2022-02-22
+R07,Quinn Harrow,Chicago,Midwest,2016-06-23
+R08,Devon Marsh,Ohio Valley,Midwest,2017-05-08
+R09,Skyler Ames,Upper Midwest,Midwest,2021-04-27
+R10,Reese Dalton,Dallas,Southwest,2019-06-14
+R11,Cameron Ito,Houston,Southwest,2020-07-14
+R12,Harper Novak,Desert,Southwest,2023-10-22
+R13,Emerson Reyes,Northern California,West,2021-08-10
+R14,Rowan Blythe,Southern California,West,2023-06-06
+R15,Parker Sandoval,Pacific Northwest,West,2022-02-24

@@ -1,0 +1,21 @@
+product_id,product_name,product_type,product_family,list_price,unit_cost
+CAP-100,Surgical Robot,Capital,Robotics and Navigation,650000,310000
+CAP-200,Navigation System,Capital,Robotics and Navigation,180000,82000
+CAP-300,Powered Instrument Console,Capital,Powered Instruments,45000,20000
+KNE-010,"Primary Knee System, Cemented",Implant,Knees,7200,1450
+KNE-020,"Primary Knee System, Cementless",Implant,Knees,8400,1750
+KNE-030,Partial Knee System,Implant,Knees,5600,1200
+KNE-040,Revision Knee System,Implant,Knees,14500,3300
+HIP-010,Primary Hip System,Implant,Hips,7800,1550
+HIP-020,Dual Mobility Hip System,Implant,Hips,9400,1950
+HIP-030,Revision Hip System,Implant,Hips,15500,3600
+SHO-010,Anatomic Shoulder System,Implant,Shoulders,8900,1900
+SHO-020,Reverse Shoulder System,Implant,Shoulders,11200,2400
+TRA-010,Hip Fracture Nail,Implant,Trauma,3100,700
+TRA-020,Locking Plate Set,Implant,Trauma,2200,480
+CON-010,Bone Cement Kit,Consumable,Surgical Consumables,240,75
+CON-020,Saw Blade Set,Consumable,Surgical Consumables,190,52
+CON-030,Pulse Lavage Kit,Consumable,Surgical Consumables,160,48
+CON-040,Pin and Drill Kit,Consumable,Surgical Consumables,140,40
+CON-050,Reamer Kit,Consumable,Surgical Consumables,380,120
+CON-060,Robotic Tracker Kit,Consumable,Robotics and Navigation,950,240
