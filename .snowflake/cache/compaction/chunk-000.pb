@@ -1325,6 +1325,51 @@ D384,Dr. Jamie Abara,Upper Extremity,A149,135
 D385,Dr. Noel Farrow,Joint Replacement,A150,293
 *
 Üâ’Ÿ 76b50ae51e6c05bc03d99939515b0452
+ﬂ
+data/01_setup_and_load.sqlî-- I didn't use the code below, I added data through UI. 
+
+
+-- -- STEP 1. Create the database and load the CSVs. ALL DATA IS SYNTHETIC.
+-- -- Run in a Snowsight Workspace SQL file. Uses ACCOUNTADMIN: intended for your own trial account.
+-- USE ROLE ACCOUNTADMIN;
+-- CREATE WAREHOUSE IF NOT EXISTS DEMO_WH WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
+-- USE WAREHOUSE DEMO_WH;
+-- CREATE DATABASE IF NOT EXISTS MEDDEVICE_DEMO;
+-- CREATE SCHEMA IF NOT EXISTS MEDDEVICE_DEMO.COMMERCIAL;
+-- USE SCHEMA MEDDEVICE_DEMO.COMMERCIAL;
+
+-- CREATE OR REPLACE TABLE FISCAL_QUARTERS (FISCAL_QUARTER VARCHAR PRIMARY KEY, FISCAL_YEAR VARCHAR, QUARTER_NUMBER INT, QUARTER_START DATE, QUARTER_END DATE);
+-- CREATE OR REPLACE TABLE PRODUCTS (PRODUCT_ID VARCHAR PRIMARY KEY, PRODUCT_NAME VARCHAR, PRODUCT_TYPE VARCHAR, PRODUCT_FAMILY VARCHAR, LIST_PRICE NUMBER(12,2), UNIT_COST NUMBER(12,2));
+-- CREATE OR REPLACE TABLE REPS (REP_ID VARCHAR PRIMARY KEY, REP_NAME VARCHAR, TERRITORY VARCHAR, REGION VARCHAR, HIRE_DATE DATE);
+-- CREATE OR REPLACE TABLE ACCOUNTS (ACCOUNT_ID VARCHAR PRIMARY KEY, ACCOUNT_NAME VARCHAR, ACCOUNT_TYPE VARCHAR, STATE VARCHAR, REP_ID VARCHAR, BED_COUNT INT, ANNUAL_IMPLANT_PROCEDURES INT, GPO VARCHAR);
+-- CREATE OR REPLACE TABLE SURGEONS (SURGEON_ID VARCHAR PRIMARY KEY, SURGEON_NAME VARCHAR, SPECIALTY VARCHAR, ACCOUNT_ID VARCHAR, ANNUAL_IMPLANT_PROCEDURES INT);
+-- CREATE OR REPLACE TABLE QUOTAS (QUOTA_ID VARCHAR PRIMARY KEY, REP_ID VARCHAR, FISCAL_QUARTER VARCHAR, QUOTA_AMOUNT NUMBER(14,2));
+-- CREATE OR REPLACE TABLE SALES (SALES_LINE_ID VARCHAR PRIMARY KEY, ORDER_DATE DATE, FISCAL_QUARTER VARCHAR, ACCOUNT_ID VARCHAR, SURGEON_ID VARCHAR, REP_ID VARCHAR, PRODUCT_ID VARCHAR, UNITS INT, IMPLANT_PROCEDURES INT, LIST_PRICE NUMBER(12,2), NET_PRICE NUMBER(12,2), GROSS_REVENUE NUMBER(14,2), NET_REVENUE NUMBER(14,2), COGS NUMBER(14,2));
+-- CREATE OR REPLACE TABLE OPPORTUNITIES (OPPORTUNITY_ID VARCHAR PRIMARY KEY, ACCOUNT_ID VARCHAR, REP_ID VARCHAR, PRODUCT_ID VARCHAR, CREATED_DATE DATE, EXPECTED_CLOSE_DATE DATE, STAGE VARCHAR, AMOUNT NUMBER(14,2), COMPETITOR VARCHAR, LOSS_REASON VARCHAR);
+
+-- CREATE OR REPLACE FILE FORMAT CSV_FMT TYPE = CSV SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"' EMPTY_FIELD_AS_NULL = TRUE;
+-- CREATE OR REPLACE STAGE LOAD_STAGE FILE_FORMAT = CSV_FMT;
+
+-- -- >>> PAUSE HERE. In Snowsight, open MEDDEVICE_DEMO > COMMERCIAL > Stages > LOAD_STAGE
+-- -- >>> and upload the 8 files from the data folder. Then run the rest.
+-- LIST @LOAD_STAGE;   -- expect 8 files
+
+-- COPY INTO FISCAL_QUARTERS FROM @LOAD_STAGE/fiscal_quarters.csv;
+-- COPY INTO PRODUCTS        FROM @LOAD_STAGE/products.csv;
+-- COPY INTO REPS            FROM @LOAD_STAGE/reps.csv;
+-- COPY INTO ACCOUNTS        FROM @LOAD_STAGE/accounts.csv;
+-- COPY INTO SURGEONS        FROM @LOAD_STAGE/surgeons.csv;
+-- COPY INTO QUOTAS          FROM @LOAD_STAGE/quotas.csv;
+-- COPY INTO SALES           FROM @LOAD_STAGE/sales.csv;
+-- COPY INTO OPPORTUNITIES   FROM @LOAD_STAGE/opportunities.csv;
+
+-- -- Expect: accounts 150, fiscal_quarters 8, opportunities 420, products 20, quotas 120, reps 15, sales 42518, surgeons 385
+-- SELECT 'accounts' AS T, COUNT(*) AS N FROM ACCOUNTS UNION ALL SELECT 'fiscal_quarters', COUNT(*) FROM FISCAL_QUARTERS
+-- UNION ALL SELECT 'opportunities', COUNT(*) FROM OPPORTUNITIES UNION ALL SELECT 'products', COUNT(*) FROM PRODUCTS
+-- UNION ALL SELECT 'quotas', COUNT(*) FROM QUOTAS UNION ALL SELECT 'reps', COUNT(*) FROM REPS UNION ALL SELECT 'sales', COUNT(*) FROM SALES UNION ALL SELECT 'surgeons', COUNT(*) FROM SURGEONS
+-- ORDER BY T;
+*
+¬Ï’Ÿ 2a0fc424c2fce53d584391c9e46a862f
 º-
 02_explore.sql˝,-- STEP 2. Exploration: go from "is the data sound?" to "what is happening and why?"
 USE WAREHOUSE COMPUTE_WH;
@@ -1412,51 +1457,6 @@ FROM SALES s JOIN PRODUCTS p ON p.PRODUCT_ID = s.PRODUCT_ID WHERE p.PRODUCT_TYPE
 GROUP BY p.PRODUCT_FAMILY ORDER BY FY26_REVENUE DESC;
 *
 ∫ë’Ÿ 2172b5507d8eba0eaf170b34b7ebb4b0
-⁄
-01_setup_and_load.sqlî-- I didn't use the code below, I added data through UI. 
-
-
--- -- STEP 1. Create the database and load the CSVs. ALL DATA IS SYNTHETIC.
--- -- Run in a Snowsight Workspace SQL file. Uses ACCOUNTADMIN: intended for your own trial account.
--- USE ROLE ACCOUNTADMIN;
--- CREATE WAREHOUSE IF NOT EXISTS DEMO_WH WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
--- USE WAREHOUSE DEMO_WH;
--- CREATE DATABASE IF NOT EXISTS MEDDEVICE_DEMO;
--- CREATE SCHEMA IF NOT EXISTS MEDDEVICE_DEMO.COMMERCIAL;
--- USE SCHEMA MEDDEVICE_DEMO.COMMERCIAL;
-
--- CREATE OR REPLACE TABLE FISCAL_QUARTERS (FISCAL_QUARTER VARCHAR PRIMARY KEY, FISCAL_YEAR VARCHAR, QUARTER_NUMBER INT, QUARTER_START DATE, QUARTER_END DATE);
--- CREATE OR REPLACE TABLE PRODUCTS (PRODUCT_ID VARCHAR PRIMARY KEY, PRODUCT_NAME VARCHAR, PRODUCT_TYPE VARCHAR, PRODUCT_FAMILY VARCHAR, LIST_PRICE NUMBER(12,2), UNIT_COST NUMBER(12,2));
--- CREATE OR REPLACE TABLE REPS (REP_ID VARCHAR PRIMARY KEY, REP_NAME VARCHAR, TERRITORY VARCHAR, REGION VARCHAR, HIRE_DATE DATE);
--- CREATE OR REPLACE TABLE ACCOUNTS (ACCOUNT_ID VARCHAR PRIMARY KEY, ACCOUNT_NAME VARCHAR, ACCOUNT_TYPE VARCHAR, STATE VARCHAR, REP_ID VARCHAR, BED_COUNT INT, ANNUAL_IMPLANT_PROCEDURES INT, GPO VARCHAR);
--- CREATE OR REPLACE TABLE SURGEONS (SURGEON_ID VARCHAR PRIMARY KEY, SURGEON_NAME VARCHAR, SPECIALTY VARCHAR, ACCOUNT_ID VARCHAR, ANNUAL_IMPLANT_PROCEDURES INT);
--- CREATE OR REPLACE TABLE QUOTAS (QUOTA_ID VARCHAR PRIMARY KEY, REP_ID VARCHAR, FISCAL_QUARTER VARCHAR, QUOTA_AMOUNT NUMBER(14,2));
--- CREATE OR REPLACE TABLE SALES (SALES_LINE_ID VARCHAR PRIMARY KEY, ORDER_DATE DATE, FISCAL_QUARTER VARCHAR, ACCOUNT_ID VARCHAR, SURGEON_ID VARCHAR, REP_ID VARCHAR, PRODUCT_ID VARCHAR, UNITS INT, IMPLANT_PROCEDURES INT, LIST_PRICE NUMBER(12,2), NET_PRICE NUMBER(12,2), GROSS_REVENUE NUMBER(14,2), NET_REVENUE NUMBER(14,2), COGS NUMBER(14,2));
--- CREATE OR REPLACE TABLE OPPORTUNITIES (OPPORTUNITY_ID VARCHAR PRIMARY KEY, ACCOUNT_ID VARCHAR, REP_ID VARCHAR, PRODUCT_ID VARCHAR, CREATED_DATE DATE, EXPECTED_CLOSE_DATE DATE, STAGE VARCHAR, AMOUNT NUMBER(14,2), COMPETITOR VARCHAR, LOSS_REASON VARCHAR);
-
--- CREATE OR REPLACE FILE FORMAT CSV_FMT TYPE = CSV SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"' EMPTY_FIELD_AS_NULL = TRUE;
--- CREATE OR REPLACE STAGE LOAD_STAGE FILE_FORMAT = CSV_FMT;
-
--- -- >>> PAUSE HERE. In Snowsight, open MEDDEVICE_DEMO > COMMERCIAL > Stages > LOAD_STAGE
--- -- >>> and upload the 8 files from the data folder. Then run the rest.
--- LIST @LOAD_STAGE;   -- expect 8 files
-
--- COPY INTO FISCAL_QUARTERS FROM @LOAD_STAGE/fiscal_quarters.csv;
--- COPY INTO PRODUCTS        FROM @LOAD_STAGE/products.csv;
--- COPY INTO REPS            FROM @LOAD_STAGE/reps.csv;
--- COPY INTO ACCOUNTS        FROM @LOAD_STAGE/accounts.csv;
--- COPY INTO SURGEONS        FROM @LOAD_STAGE/surgeons.csv;
--- COPY INTO QUOTAS          FROM @LOAD_STAGE/quotas.csv;
--- COPY INTO SALES           FROM @LOAD_STAGE/sales.csv;
--- COPY INTO OPPORTUNITIES   FROM @LOAD_STAGE/opportunities.csv;
-
--- -- Expect: accounts 150, fiscal_quarters 8, opportunities 420, products 20, quotas 120, reps 15, sales 42518, surgeons 385
--- SELECT 'accounts' AS T, COUNT(*) AS N FROM ACCOUNTS UNION ALL SELECT 'fiscal_quarters', COUNT(*) FROM FISCAL_QUARTERS
--- UNION ALL SELECT 'opportunities', COUNT(*) FROM OPPORTUNITIES UNION ALL SELECT 'products', COUNT(*) FROM PRODUCTS
--- UNION ALL SELECT 'quotas', COUNT(*) FROM QUOTAS UNION ALL SELECT 'reps', COUNT(*) FROM REPS UNION ALL SELECT 'sales', COUNT(*) FROM SALES UNION ALL SELECT 'surgeons', COUNT(*) FROM SURGEONS
--- ORDER BY T;
-*
-Ãè’Ÿ 2bb41eac1e2248dcc1594edc21b01dfc
 áJ
 04_semantic_view_and_agent.sql∏I-- STEP 4. Teach Snowflake the business language, then put an agent on top.
 USE ROLE ACCOUNTADMIN;
@@ -1601,3 +1601,645 @@ GRANT USAGE ON AGENT COMMERCIAL_ANALYST TO ROLE COMMERCIAL_VIEWER;
 -- Then open AI & ML > Agents > Commercial Sales Analyst and ask the questions in the README.
 *
 Üâ’Ÿ 9d798a36577306f87dc014558f586a34
+ö
+'exploration/008_sales_exploration.ipynb¬{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "c3b2f5e8-58cf-4c0f-82c3-7c4f02f9cd81",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Sales Exploration\n"
+    },
+    {
+      "id": "c1301a80-6028-4536-9b12-de3918b9fa4c",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select *\nfrom biometall.commercial.sales",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "6192725f-56e3-4250-b9fa-02b36045de31",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+¬∆⁄Ÿ fc0a28f348a9230ad2c372b01ba2487f
+í
+*exploration/007_surgeons_exploration.ipynb∑{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "63a2a2cf-8290-4622-b0b2-a9373187e717",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Surgeon Exploration\n"
+    },
+    {
+      "id": "9fb02db0-1ed9-4391-afde-a6478a1091a4",
+      "cell_type": "code",
+      "metadata": {
+        "codeCollapsed": false,
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.surgeons"
+    },
+    {
+      "id": "1c46a975-2680-4556-9df3-f32606f1d98f",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "select\n    surgeon_name,\n    surgeon_id,\n    count(*) OVER (\n        partition by surgeon_name\n        order by surgeon_name asc\n        ROWS BETWEEN unbounded preceding and current row\n    ) as surgeon_total\nfrom biometall.commercial.surgeons\n\norder by surgeon_name, surgeon_id\n",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "f1455229-50a4-406a-9060-290528baea86",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3"
+      },
+      "source": "select surgeon_name, count(*) as surgeon_count\nfrom biometall.commercial.surgeons\ngroup by surgeon_name\norder by surgeon_count desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "a4f6f551-af30-480f-a3d4-ac06e5e5e831",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_4"
+      },
+      "source": "select\n    specialty,\n    sum(annual_implant_procedures) as total_procedures\nfrom biometall.commercial.surgeons\ngroup by specialty\norder by total_procedures desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "1bf0bbd7-5540-4567-bc30-9b3473988a12",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_5"
+      },
+      "source": "%%sql -r dataframe_5\nselect surgeon_name, annual_implant_procedures\nfrom biometall.commercial.surgeons\norder by annual_implant_procedures desc\nlimit 10",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "8bc7da5c-a40a-4097-bbc0-681d1b2bfc87",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_6"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+ã£÷Ÿ 556f7cdf9b5ce897a7a42fef059cfdaa
+ß
+&exploration/006_reps_exploration.ipynb–{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "4f51e2ef-50ef-4186-adcc-0c013d9174c4",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Reps Exploration"
+    },
+    {
+      "id": "7dcc8da6-cdcf-4156-ad16-fe2a2c7eb873",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.sales_reps;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "3b6bec58-8ed6-4df8-9aac-28a7e5f893b6",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "select \n    region,\n    territory,\n    REP_ID,\n    count(*) as rep_count\nfrom biometall.commercial.sales_reps\ngroup by region, territory, REP_ID\norder by region, territory, rep_id desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "ed423635-15cb-4704-9f91-275475aa86ed",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3"
+      },
+      "source": "select\n    rep_name,\n    hire_date,\n    round(datediff('day', hire_date,  current_date()) / 365.25, 2) as years_employed\nfrom biometall.commercial.sales_reps\norder by years_employed desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "f9b011aa-840c-4499-b20c-1968ce4ad57e",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_4"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+ûû÷Ÿ ceb304be5a3317b4e5d1fa03d897c4ec
+‘
+(exploration/005_quotas_exploration.ipynb˚{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "327afb64-d13b-46b0-b4e9-5fa72adc60fb",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Quota Exploration"
+    },
+    {
+      "id": "846c3624-bb2c-4688-a349-c0766a5ae1b2",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.quotas;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "b92bec4e-0cef-4925-a8c7-24a50ecc7e4c",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_4"
+      },
+      "source": "select \n    REP_ID,\n    to_varchar(sum(quota_amount), '$999,999,990') as quota_sum\nfrom biometall.commercial.quotas\ngroup by REP_ID\norder by quota_sum desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "8c253ca7-36d4-4d6d-a309-b656d05860ca",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "select \n    REP_ID,\n    FISCAL_QUARTER,\n    to_varchar(quota_amount - lag(quota_amount) OVER (\n        PARTITION BY REP_ID\n        ORDER BY FISCAL_QUARTER\n    ), '$999,999,990') as quota_change\nfrom biometall.commercial.quotas\norder by REP_ID, FISCAL_QUARTER\n",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "fd8f052a-1c1e-4961-b9da-84c71ec27086",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+·ó÷Ÿ a99eeaa14f8c59d7622d3e693a2a6dce
+€
+exploration/004_products.ipynbå{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "b79f2e12-876c-4b5b-baaf-80d033e4271b",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Product Exploration"
+    },
+    {
+      "id": "f4a9c63b-d4db-4129-b13c-0abf6b4e61ba",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.products",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "4d89ea05-aaa2-4629-9257-035d4c90d415",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "select \n    product_family,\n    to_varchar(sum(list_price), '$999,999,990') as list_price_sum,\n    to_varchar(sum(unit_cost), '$999,999,990') as unit_cost_sum,\n    to_varchar(sum(list_price) - sum(unit_cost), '$999,999,990') as margin\nfrom biometall.commercial.products\ngroup by product_family\norder by margin desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "d9b62c31-efe7-468c-8118-ed0381d404c7",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+—ê÷Ÿ c164af95a0e50c477e27e82dcd35bf14
+ï
+-exploration/003_opportunity_exploration.ipynb∑{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "79ba153b-ad70-43f0-9a8a-e8bb20e5475a",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Opportunities Exploration"
+    },
+    {
+      "id": "8c36d2ac-2e2b-4ee0-bb54-cccfcd85a4c4",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.opportunities;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "fd7efd1e-09fd-4ac7-8f8f-aa7834365b35",
+      "cell_type": "code",
+      "metadata": {
+        "language": "python"
+      },
+      "source": "df = dataframe_1\n\ndf.describe()",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "ab7ee92d-ef90-4987-8fbc-3d5a6222788f",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Stage"
+    },
+    {
+      "id": "ee2833f2-165c-4820-ba75-f01a1775b6a7",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3"
+      },
+      "source": "select\n    stage,\n    count(*) as stage_count,\n    to_varchar(sum(amount), '$999,999,990') as stage_sum\nfrom \n    biometall.commercial.opportunities\ngroup by \n    stage",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "0bf624bc-2e4c-486f-ab57-1506e9d78bec",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Competitor"
+    },
+    {
+      "id": "2f98d163-cd0f-43fe-ad08-8c969639d97f",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_4"
+      },
+      "source": "%%sql -r dataframe_4\nselect\n    stage,\n    competitor,\n    count(*) as stage_count,\n    to_varchar(sum(amount), '$999,999,990') as stage_sum\nfrom \n    biometall.commercial.opportunities\ngroup by \n    stage, competitor\norder by \n    stage_sum desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "abee3b37-4a52-40b0-8e73-18454cb4aa51",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_5"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+êã÷Ÿ cf5efdbc438fea2c4ce31722f581d7c4
+©
+%exploration/002_fiscal_quarters.ipynb”{
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "ec9d9dee-a393-4ad1-b467-c658a5b78b67",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "# Fiscal Quarter Exploration"
+    },
+    {
+      "id": "9ccf57db-ff6c-4b1a-b65c-1dd577168091",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "select * from biometall.commercial.fiscal_quarters;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "43924cea-9000-47b4-9131-d91b9197ad4c",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+ﬂä÷Ÿ 54f1a3529ce26beb8451d5599f5c145d
+ß*
+*exploration/001_accounts_exploration.ipynbÃ){
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Jupyter Notebook",
+      "name": "jupyter"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "6e550a12-4d14-4c9e-a14d-833440c44941",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "## Accounts Table"
+    },
+    {
+      "id": "6d407172-8ea6-4569-888c-a5625ff18a42",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_1"
+      },
+      "source": "%%sql -r dataframe_1\nselect * from BIOMETALL.COMMERCIAL.ACCOUNTS;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "beefa9c7-72c7-48f5-865c-a336a1e38c6a",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Account Types"
+    },
+    {
+      "id": "b1e55b5e-a653-4e1a-802b-6b4f14255b7b",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_2"
+      },
+      "source": "%%sql -r dataframe_2\nselect \n    account_type,\n    count(*) \"account_count\",\nfrom   \n    biometall.commercial.accounts\ngroup by\n    account_type",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "38c42495-2250-425d-9d03-172dbd31acac",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Accounts by State"
+    },
+    {
+      "id": "eee3db8d-9814-4587-bfa8-295e92546360",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_4"
+      },
+      "source": "%%sql -r dataframe_4\nselect \n    state,\n    count(*) as state_count\nfrom \n    biometall.commercial.accounts\ngroup by \n    state\norder by \n    state_count desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "2c04b471-2db0-420a-a8b5-a8feb2ddd3fe",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Accounts by Procedures and Bedcount"
+    },
+    {
+      "id": "3ea7e980-9683-43d0-8dd9-7ea6f43871b2",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_3",
+        "name": "beds_by_implants",
+        "title": "beds_by_implants"
+      },
+      "source": "select \n    bed_count,\n    annual_implant_procedures,\n    account_type\nfrom \n    biometall.commercial.accounts",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "b6b75765-0f6b-4034-a35e-265b45bc5e68",
+      "cell_type": "code",
+      "metadata": {
+        "language": "python"
+      },
+      "source": "import plotly.express as px\n\ndf = dataframe_3\n\nfig = px.scatter(\n    df, \n    x=\"BED_COUNT\", \n    y=\"ANNUAL_IMPLANT_PROCEDURES\",\n    color = \"ACCOUNT_TYPE\"\n)\nfig",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "a8120575-a085-43f5-a3cd-ebddbe45afc0",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### GPO"
+    },
+    {
+      "id": "865c3d7d-798e-4579-be09-3ef8bef52790",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_5"
+      },
+      "source": "select gpo, count(*) as gpo_count\nfrom biometall.commercial.accounts\ngroup by gpo\norder by gpo_count desc;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "aa52fce4-e2f0-4431-ab30-bd6726a3be8a",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_6"
+      },
+      "source": "select * from biometall.commercial.accounts limit 5;",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "1db1b957-3d20-40bd-a18e-906529fb52ed",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_9"
+      },
+      "source": "select\n    GPO,\n    sum(annual_implant_procedures) as procedures_count\nfrom \n    biometall.commercial.accounts\ngroup by\n    GPO",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "d0cac74d-b1b0-4364-a30c-f34e09521fd3",
+      "cell_type": "markdown",
+      "metadata": {
+        "codeCollapsed": true,
+        "collapsed": false
+      },
+      "source": "### Reps"
+    },
+    {
+      "id": "82b7e9f2-dc96-476b-bf86-c8808f112d4e",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_8"
+      },
+      "source": "select\n    rep_id,\n    count(*) as account_count,\n    sum(annual_implant_procedures) as procedure_count\nfrom \n    biometall.commercial.accounts  \ngroup by rep_id\norder by procedure_count desc",
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "f3d69f79-6e14-4203-9188-26b616f86d16",
+      "cell_type": "code",
+      "metadata": {
+        "language": "sql",
+        "resultVariableName": "dataframe_7"
+      },
+      "source": "",
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}*
+Õä÷Ÿ b1f2793a2441d38a3c9b0689e7747d97

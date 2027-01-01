@@ -1,0 +1,23 @@
+definition_version: 2
+entities:
+  streamlit_app:
+    type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      name: EPM7QVKMM8TU1049
+      database: BIOMETALL
+      schema: COMMERCIAL
+mixins:
+  streamlit_shared:
+    artifacts:
+      - pyproject.toml
+      - region_app.py
+      - .streamlit/config.toml
+    title: Implant Commercial Performance
+    query_warehouse: COMPUTE_WH
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    artifact_repositories:
+      - SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY
+    main_file: region_app.py
