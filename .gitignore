@@ -9,6 +9,10 @@ __pycache__/
 # C extensions
 *.so
 
+# Mac and Snowflkae artifacts
+.idea/
+.snowflake/
+
 # Distribution / packaging
 .Python
 build/
